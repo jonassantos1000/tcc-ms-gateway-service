@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+      server:
+        webflux:
+        globalcors:
+          add-to-simple-url-handler-mapping: true
+          cors-configurations:
+            '[/**]':
+              allowed-origins: '*'
+              allowed-methods: '*'
+              allowed-headers: '*'
+              allow-credentials: false
+        routes:
+          - id: autenticacao-service
+            uri: http://autenticacao-service.4070906.svc.cluster.local:8080
+            predicates:
+              - Path= /**
+          - id: produto-service
+            uri: http://produto-service.4070906.svc.cluster.local:8080
+            predicates:
+              - Path= /**
+          - id: pagamento-service
+            uri: http://pagamento-service.4070906.svc.cluster.local:8080
+            predicates:
+              - Path= /**
+          - id: usuario-service
+            uri: http://usuario-service.4070906.svc.cluster.local:8080
+            predicates:
+              - Path= /**
+          - id: pedido-service
+            uri: http://pedido-service.4070906.svc.cluster.local:8080
+            predicates:
+              - Path= /**
